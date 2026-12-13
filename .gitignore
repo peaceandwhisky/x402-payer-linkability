@@ -1,0 +1,15 @@
+# Raw and row-level data are not published: they hold individual payer addresses.
+# Everything here can be rebuilt with the scripts (see README).
+data/raw/
+data/payments*.jsonl
+data/*.log
+data/results_7d_sample.txt
+data/*_17h.json
+
+# Working notes and review transcripts stay local.
+article/
+review/
+
+__pycache__/
+.DS_Store
+data/results_7d.txt

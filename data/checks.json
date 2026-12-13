@@ -1,0 +1,11 @@
+{
+ "range": [
+  65645000,
+  68668999
+ ],
+ "exact_permit2_txs": 157,
+ "upto_permit2_txs": 16569,
+ "reconcile_chunks": 30,
+ "reconcile_logs_checked": 38021,
+ "reconcile_mismatches": []
+}

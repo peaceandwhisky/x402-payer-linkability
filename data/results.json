@@ -1,0 +1,263 @@
+{
+ "window": {
+  "start_block": 65645000,
+  "end_block": 68668999,
+  "start_ts": 1796319375,
+  "end_ts": 1796924175
+ },
+ "window_days": 7.0,
+ "erc3009_transfers_total": 1924061,
+ "via_registered_facilitator": 1703691,
+ "via_registered_facilitator_pct": 88.55,
+ "unregistered_sender_to_named_payee": 2491,
+ "by_facilitator": [
+  [
+   "coinbase",
+   1540707
+  ],
+  [
+   "payAI",
+   90141
+  ],
+  [
+   "fluxa",
+   64624
+  ],
+  [
+   "ultravioletadao",
+   6144
+  ],
+  [
+   "mogami",
+   880
+  ],
+  [
+   "mrdn",
+   802
+  ],
+  [
+   "brave",
+   280
+  ],
+  [
+   "daydreams",
+   53
+  ],
+  [
+   "openx402",
+   44
+  ],
+  [
+   "thirdweb",
+   14
+  ],
+  [
+   "polymer",
+   2
+  ]
+ ],
+ "catalog_vs_chain": {
+  "payees": 1730,
+  "catalog_calls_30d_scaled_to_window": 1036896,
+  "chain_payments_in_window": 1383582
+ },
+ "bazaar_rows_crawled": 48175,
+ "bazaar_items": 48169,
+ "bazaar_base_usdc_payees": 2279,
+ "bazaar_items_with_calls": 48004,
+ "bazaar_sum_calls_30d": 4696535,
+ "bazaar_sum_unique_payers_30d": 107520,
+ "bazaar_items_payers_eq_calls_pct": 2.13,
+ "all": {
+  "label": "x402 (registered facilitators)",
+  "payments": 1703691,
+  "volume_usdc": 181997.08,
+  "median_value_usdc": 0.0185,
+  "payers": 10215,
+  "payees": 5499,
+  "q1_payers_single_payment_pct": 40.51,
+  "q1_payments_from_payers_ge2_pct": 99.76,
+  "q1_payments_from_payers_ge5_pct": 99.44,
+  "q1_payers_with_ge2_payees_pct": 27.63,
+  "q1_payments_from_payers_with_ge2_payees_pct": 44.43,
+  "q1_top10_payers_share_pct": 31.24,
+  "q2_payments_to_named_payee_pct": 85.89,
+  "q2_volume_to_named_payee_pct": 19.15,
+  "q2_payees_named_pct": 32.42,
+  "q2_named_payees_single_host_pct": 83.23,
+  "q3_named_payments_amount_matches_listing_pct": 34.71,
+  "q3_named_payments_single_catalog_url_for_amount_pct": 5.58,
+  "headline_payments_named_and_payer_repeats_pct": 85.71,
+  "headline_repeat_judged_on_full_cohort_pct": 85.71,
+  "payments_from_payers_repeating_in_full_cohort_pct": 99.76,
+  "single_catalog_url_pct_of_all_payments": 4.79
+ },
+ "excl_top10_payers": {
+  "label": "excluding top-10 payers",
+  "payments": 1171434,
+  "volume_usdc": 172428.64,
+  "median_value_usdc": 0.0185,
+  "payers": 10205,
+  "payees": 5499,
+  "q1_payers_single_payment_pct": 40.55,
+  "q1_payments_from_payers_ge2_pct": 99.65,
+  "q1_payments_from_payers_ge5_pct": 99.18,
+  "q1_payers_with_ge2_payees_pct": 27.61,
+  "q1_payments_from_payers_with_ge2_payees_pct": 47.44,
+  "q1_top10_payers_share_pct": 13.48,
+  "q2_payments_to_named_payee_pct": 79.47,
+  "q2_volume_to_named_payee_pct": 14.66,
+  "q2_payees_named_pct": 32.42,
+  "q2_named_payees_single_host_pct": 83.23,
+  "q3_named_payments_amount_matches_listing_pct": 37.07,
+  "q3_named_payments_single_catalog_url_for_amount_pct": 8.52,
+  "headline_payments_named_and_payer_repeats_pct": 79.22,
+  "headline_repeat_judged_on_full_cohort_pct": 79.22,
+  "payments_from_payers_repeating_in_full_cohort_pct": 99.65,
+  "single_catalog_url_pct_of_all_payments": 6.77
+ },
+ "excl_top10_both": {
+  "label": "excluding top-10 payers and top-10 payees",
+  "payments": 294208,
+  "volume_usdc": 159288.61,
+  "median_value_usdc": 0.002,
+  "payers": 7788,
+  "payees": 5489,
+  "q1_payers_single_payment_pct": 50.37,
+  "q1_payments_from_payers_ge2_pct": 98.67,
+  "q1_payments_from_payers_ge5_pct": 96.95,
+  "q1_payers_with_ge2_payees_pct": 27.3,
+  "q1_payments_from_payers_with_ge2_payees_pct": 65.41,
+  "q1_top10_payers_share_pct": 24.08,
+  "q2_payments_to_named_payee_pct": 54.9,
+  "q2_volume_to_named_payee_pct": 7.72,
+  "q2_payees_named_pct": 32.34,
+  "q2_named_payees_single_host_pct": 83.27,
+  "q3_named_payments_amount_matches_listing_pct": 94.25,
+  "q3_named_payments_single_catalog_url_for_amount_pct": 11.3,
+  "headline_payments_named_and_payer_repeats_pct": 53.96,
+  "headline_repeat_judged_on_full_cohort_pct": 53.97,
+  "payments_from_payers_repeating_in_full_cohort_pct": 98.68,
+  "single_catalog_url_pct_of_all_payments": 6.2
+ },
+ "excl_coinbase": {
+  "label": "facilitators other than Coinbase",
+  "payments": 162984,
+  "volume_usdc": 124114.87,
+  "median_value_usdc": 0.001,
+  "payers": 2193,
+  "payees": 2143,
+  "q1_payers_single_payment_pct": 30.51,
+  "q1_payments_from_payers_ge2_pct": 99.59,
+  "q1_payments_from_payers_ge5_pct": 99.26,
+  "q1_payers_with_ge2_payees_pct": 8.21,
+  "q1_payments_from_payers_with_ge2_payees_pct": 38.13,
+  "q1_top10_payers_share_pct": 12.68,
+  "q2_payments_to_named_payee_pct": 2.06,
+  "q2_volume_to_named_payee_pct": 0.1,
+  "q2_payees_named_pct": 3.83,
+  "q2_named_payees_single_host_pct": 69.51,
+  "q3_named_payments_amount_matches_listing_pct": 91.55,
+  "q3_named_payments_single_catalog_url_for_amount_pct": 30.1,
+  "headline_payments_named_and_payer_repeats_pct": 2.03,
+  "headline_repeat_judged_on_full_cohort_pct": 2.05,
+  "payments_from_payers_repeating_in_full_cohort_pct": 99.62,
+  "single_catalog_url_pct_of_all_payments": 0.62
+ },
+ "excl_top10_payees": {
+  "label": "excluding top-10 payees",
+  "payments": 294208,
+  "volume_usdc": 159288.61,
+  "median_value_usdc": 0.002,
+  "payers": 7788,
+  "payees": 5489,
+  "q1_payers_single_payment_pct": 50.37,
+  "q1_payments_from_payers_ge2_pct": 98.67,
+  "q1_payments_from_payers_ge5_pct": 96.95,
+  "q1_payers_with_ge2_payees_pct": 27.3,
+  "q1_payments_from_payers_with_ge2_payees_pct": 65.41,
+  "q1_top10_payers_share_pct": 24.08,
+  "q2_payments_to_named_payee_pct": 54.9,
+  "q2_volume_to_named_payee_pct": 7.72,
+  "q2_payees_named_pct": 32.34,
+  "q2_named_payees_single_host_pct": 83.27,
+  "q3_named_payments_amount_matches_listing_pct": 94.25,
+  "q3_named_payments_single_catalog_url_for_amount_pct": 11.3,
+  "headline_payments_named_and_payer_repeats_pct": 53.96,
+  "headline_repeat_judged_on_full_cohort_pct": 53.97,
+  "payments_from_payers_repeating_in_full_cohort_pct": 98.68,
+  "single_catalog_url_pct_of_all_payments": 6.2
+ },
+ "top_named_sellers": [
+  {
+   "seller": "Seller A",
+   "payments": 983664,
+   "unique_payers": 1089,
+   "revenue_usdc": 17932.02,
+   "listed_endpoints": 2
+  },
+  {
+   "seller": "Seller B",
+   "payments": 147959,
+   "unique_payers": 342,
+   "revenue_usdc": 2049.14,
+   "listed_endpoints": 13
+  },
+  {
+   "seller": "Seller C",
+   "payments": 61365,
+   "unique_payers": 656,
+   "revenue_usdc": 1143.09,
+   "listed_endpoints": 2
+  },
+  {
+   "seller": "Seller D",
+   "payments": 41835,
+   "unique_payers": 23,
+   "revenue_usdc": 1060.58,
+   "listed_endpoints": 93
+  },
+  {
+   "seller": "Seller E",
+   "payments": 20265,
+   "unique_payers": 119,
+   "revenue_usdc": 20.27,
+   "listed_endpoints": 9
+  },
+  {
+   "seller": "Seller F",
+   "payments": 17626,
+   "unique_payers": 72,
+   "revenue_usdc": 88.39,
+   "listed_endpoints": 121
+  },
+  {
+   "seller": "Seller G",
+   "payments": 15467,
+   "unique_payers": 145,
+   "revenue_usdc": 248.76,
+   "listed_endpoints": 93
+  },
+  {
+   "seller": "Seller H",
+   "payments": 13523,
+   "unique_payers": 152,
+   "revenue_usdc": 13.52,
+   "listed_endpoints": 6
+  },
+  {
+   "seller": "Seller I",
+   "payments": 13215,
+   "unique_payers": 90,
+   "revenue_usdc": 234.39,
+   "listed_endpoints": 18
+  },
+  {
+   "seller": "Seller J",
+   "payments": 13121,
+   "unique_payers": 97,
+   "revenue_usdc": 84.04,
+   "listed_endpoints": 3
+  }
+ ]
+}

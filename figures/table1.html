@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Table 1</title>
+<style>
+  body { margin: 0; background: #fff; color: #191919; font: 15px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .wrap { width: 860px; padding: 24px 28px 20px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0; color: #666; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0 12px; }
+  th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid #e6e6e6; vertical-align: bottom; }
+  th { font-size: 13px; font-weight: 600; color: #666; }
+  th:first-child, td:first-child { text-align: left; width: 40%; }
+  td { font-variant-numeric: tabular-nums; }
+  tr.key td { font-weight: 600; background: #f3f8fe; }
+</style>
+<div class="wrap">
+  <h1>What an observer can read from x402 payments on Base, 7 days</h1>
+  <p>USDC ERC-3009 transfers sent by addresses in the x402scan facilitator registry, blocks 65,645,000–68,668,999</p>
+  <table>
+    <tr><th></th><th>All</th><th>Without the 10 busiest payer addresses</th><th>Without the 10 busiest payee addresses</th><th>Facilitators other than Coinbase</th></tr>
+    <tr><td>Transfers</td><td>1,703,691</td><td>1,171,434</td><td>294,208</td><td>162,984</td></tr>
+    <tr class="key"><td>To a catalog-listed address and from a payer address seen at least twice</td><td>85.71%</td><td>79.22%</td><td>53.96%</td><td>2.03%</td></tr>
+    <tr><td>From a payer address seen at least twice</td><td>99.76%</td><td>99.65%</td><td>98.67%</td><td>99.59%</td></tr>
+    <tr><td>To a catalog-listed address</td><td>85.89%</td><td>79.47%</td><td>54.90%</td><td>2.06%</td></tr>
+  </table>
+  <p>Catalog: CDP Bazaar listing crawled 2026-12-10. "Seen at least twice" is counted inside each column. Addresses are not people.</p>
+</div>

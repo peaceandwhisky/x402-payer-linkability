@@ -89,3 +89,7 @@ The on-chain numbers (transfer counts, address reuse) do not depend on it.
 Row-level data and individual payer addresses are not in this repository. Payee addresses are shown only as
 pseudonymous labels (Seller A, B, …); these can be linked back to public addresses by anyone who repeats the
 measurement. No off-chain identity is inferred.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

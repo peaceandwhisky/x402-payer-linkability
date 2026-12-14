@@ -1,27 +1,29 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Table 1</title>
+<!-- Sized for a phone: 600 px wide, so 20 px text stays readable at a 360 px display width. -->
 <style>
-  body { margin: 0; background: #fff; color: #191919; font: 15px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-  .wrap { width: 860px; padding: 24px 28px 20px; }
-  h1 { font-size: 18px; margin: 0 0 4px; }
-  p { margin: 0; color: #666; font-size: 13px; }
-  table { border-collapse: collapse; width: 100%; margin: 16px 0 12px; }
-  th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid #e6e6e6; vertical-align: bottom; }
-  th { font-size: 13px; font-weight: 600; color: #666; }
-  th:first-child, td:first-child { text-align: left; width: 40%; }
+  body { margin: 0; background: #fff; color: #191919; font: 20px/1.35 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .wrap { width: 560px; padding: 20px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+  p { margin: 0; color: #666; font-size: 16px; }
+  table { border-collapse: collapse; width: 100%; margin: 18px 0 14px; }
+  th, td { padding: 12px 6px; text-align: right; border-bottom: 1px solid #e6e6e6; vertical-align: bottom; }
+  th { font-size: 16px; font-weight: 600; color: #666; line-height: 1.25; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
   td { font-variant-numeric: tabular-nums; }
-  tr.key td { font-weight: 600; background: #f3f8fe; }
+  td small { display: block; color: #666; font-size: 15px; }
+  td.key, th.key { font-weight: 700; background: #f3f8fe; padding-right: 8px; }
 </style>
 <div class="wrap">
-  <h1>What an observer can read from x402 payments on Base, 7 days</h1>
-  <p>USDC ERC-3009 transfers sent by addresses in the x402scan facilitator registry, blocks 65,645,000–68,668,999</p>
+  <h1>Address reuse stays high. The catalog match does not.</h1>
+  <p>Share of transfers in each group, 7 days on Base</p>
   <table>
-    <tr><th></th><th>All</th><th>Without the 10 busiest payer addresses</th><th>Without the 10 busiest payee addresses</th><th>Facilitators other than Coinbase</th></tr>
-    <tr><td>Transfers</td><td>1,703,691</td><td>1,171,434</td><td>294,208</td><td>162,984</td></tr>
-    <tr class="key"><td>To a catalog-listed address and from a payer address seen at least twice</td><td>85.71%</td><td>79.22%</td><td>53.96%</td><td>2.03%</td></tr>
-    <tr><td>From a payer address seen at least twice</td><td>99.76%</td><td>99.65%</td><td>98.67%</td><td>99.59%</td></tr>
-    <tr><td>To a catalog-listed address</td><td>85.89%</td><td>79.47%</td><td>54.90%</td><td>2.06%</td></tr>
+    <tr><th>Group</th><th>Reused payer address</th><th>Listed recipient</th><th class="key">Both</th></tr>
+    <tr><td>All transfers<small>1,703,691</small></td><td>99.76%</td><td>85.89%</td><td class="key">85.71%</td></tr>
+    <tr><td>Without the 10 busiest payers<small>1,171,434</small></td><td>99.65%</td><td>79.47%</td><td class="key">79.22%</td></tr>
+    <tr><td>Without the 10 busiest recipients<small>294,208</small></td><td>98.67%</td><td>54.90%</td><td class="key">53.96%</td></tr>
+    <tr><td>Facilitators other than Coinbase<small>162,984</small></td><td>99.59%</td><td>2.06%</td><td class="key">2.03%</td></tr>
   </table>
-  <p>Catalog: CDP Bazaar listing crawled 2026-12-10. "Seen at least twice" is counted inside each column. Addresses are not people.</p>
+  <p>Reused: the payer address appears at least twice in the group. Listed: the recipient address is in the CDP Bazaar catalog (crawled 2026-12-10). ERC-3009 USDC transfers sent by addresses in the x402scan facilitator registry. Addresses are not people.</p>
 </div>

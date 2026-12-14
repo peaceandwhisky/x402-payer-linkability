@@ -66,28 +66,29 @@ for label, lo, hi in BINS:
     "payments_per_address,addresses,payments,pct_of_addresses,pct_of_payments\n"
     + "".join(f'"{r[0]}",{r[1]},{r[2]},{r[3]:.2f},{r[4]:.2f}\n' for r in rows)
 )
-W, H, LEFT, TOP, ROW, BAR, PW, GAP = 760, 352, 150, 104, 34, 20, 250, 70
-t1 = "Payments per payer address: share of addresses and share of payments"
+# Sized for a phone: the canvas is 600 wide, so 20-26 px text stays readable at a 360 px display width.
+W, LEFT, ROW, BAR, PW = 600, 170, 40, 24, 340
+t1 = "A small share of addresses makes most payments"
 b = [
-    text(20, 30, t1, 16, weight="600"),
-    text(20, 52, f"{n_pay:,} USDC transfers sent by registered x402 facilitators on Base, "
-                 f"{n_addr:,} payer addresses, 7 days", 12, INK2),
-    text(LEFT - 12, TOP - 14, "Payments in 7 days", 12, INK2, "end"),
+    text(20, 40, "A small share of addresses", 26, weight="600"),
+    text(20, 72, "makes most payments", 26, weight="600"),
+    text(20, 102, "Payments per payer address in 7 days", 18, INK2),
 ]
-for k, (ptitle, col) in enumerate((("% of payer addresses", 3), ("% of payments", 4))):
-    x0 = LEFT + k * (PW + GAP)
-    b.append(text(x0, TOP - 14, ptitle, 12, INK, weight="600"))
-    b.append(f'<line x1="{x0}" y1="{TOP - 4}" x2="{x0}" y2="{TOP + ROW * len(rows)}" stroke="{GRID}"/>')
+y0 = 166
+for ptitle, col in (("Share of payer addresses", 3), ("Share of payments", 4)):
+    b.append(text(20, y0 - 16, ptitle, 20, INK, weight="600"))
+    b.append(f'<line x1="{LEFT}" y1="{y0 - 4}" x2="{LEFT}" y2="{y0 + ROW * len(rows)}" stroke="{GRID}"/>')
     for i, r in enumerate(rows):
-        y = TOP + i * ROW + (ROW - BAR) / 2
+        y = y0 + i * ROW + (ROW - BAR) / 2
         wbar = max(PW * r[col] / 100, 1)
-        b.append(f'<rect x="{x0}" y="{y:.1f}" width="{wbar:.1f}" height="{BAR}" rx="{min(4, wbar / 2):.1f}" '
+        b.append(f'<rect x="{LEFT}" y="{y:.1f}" width="{wbar:.1f}" height="{BAR}" rx="{min(4, wbar / 2):.1f}" '
                  f'fill="{SERIES}"/>')
-        b.append(text(x0 + wbar + 6, y + BAR - 5, f"{r[col]:.1f}%", 12))
-for i, r in enumerate(rows):
-    b.append(text(LEFT - 12, TOP + i * ROW + ROW / 2 + 4, r[0], 12, INK, "end"))
-b.append(text(20, H - 14, "An address is not a person. Scope: ERC-3009 USDC transfers whose sender is in the "
-                          "x402scan facilitator registry.", 11, INK2))
+        b.append(text(LEFT + wbar + 8, y + BAR - 5, f"{r[col]:.1f}%", 20))
+        b.append(text(LEFT - 12, y + BAR - 5, r[0], 20, INK, "end"))
+    y0 += ROW * len(rows) + 66
+H = y0 - 66 + 78
+b.append(text(20, H - 40, f"{n_pay:,} USDC transfers sent by registered x402", 16, INK2))
+b.append(text(20, H - 18, f"facilitators on Base. {n_addr:,} payer addresses, not people.", 16, INK2))
 (out / "fig1_payments_per_payer.svg").write_text(svg(W, H, b, t1))
 
 # ---- Figure 2: Seller A (busiest catalog-listed payee address), USDC received per 24 hours
@@ -108,35 +109,34 @@ value = [v / 1e6 for v in value]
 (out / "fig2_seller_a_daily.csv").write_text(
     "day,payments,usdc_received\n" + "".join(f"{i + 1},{cnt[i]},{value[i]:.2f}\n" for i in range(n_days))
 )
-W, H, L, T, PH, PWID = 760, 360, 60, 84, 200, 670
+W, H, L, T, PH, PWID = 600, 548, 70, 150, 280, 510
 top = max(value)
 step = next(s for s in (100, 200, 500, 1000, 2000, 5000, 10000) if top / s <= 5)
 ymax = step * (int(top / step) + 1)
-t2 = "Seller A: USDC received per 24 hours"
+t2 = f"Seller A received {sum(value):,.0f} USDC in seven days"
 b = [
-    text(20, 30, t2, 16, weight="600"),
-    text(20, 52, f"Busiest catalog-listed payee address: {sum(cnt):,} payments, {sum(value):,.0f} USDC in 7 days. "
-                 "Read from public data only.", 12, INK2),
+    text(20, 40, f"Seller A received {sum(value):,.0f} USDC", 26, weight="600"),
+    text(20, 72, "in seven days", 26, weight="600"),
+    text(20, 102, f"One catalog-listed address, {sum(cnt):,} payments", 18, INK2),
 ]
 g = 0
 while g <= ymax:
     y = T + PH - PH * g / ymax
     b.append(f'<line x1="{L}" y1="{y:.1f}" x2="{L + PWID}" y2="{y:.1f}" stroke="{GRID}"/>')
-    b.append(text(L - 8, y + 4, f"{g:,}", 11, INK2, "end"))
+    b.append(text(L - 8, y + 6, f"{g:,}", 16, INK2, "end"))
     g += step
 slot = PWID / n_days
-bw = min(48, slot * 0.6)
+bw = min(44, slot * 0.6)
 for i in range(n_days):
     hbar = PH * value[i] / ymax
     x = L + i * slot + (slot - bw) / 2
     y = T + PH - hbar
     b.append(f'<path d="M{x:.1f},{T + PH} V{y + 4:.1f} Q{x:.1f},{y:.1f} {x + 4:.1f},{y:.1f} H{x + bw - 4:.1f} '
              f'Q{x + bw:.1f},{y:.1f} {x + bw:.1f},{y + 4:.1f} V{T + PH} Z" fill="{SERIES}"/>')
-    b.append(text(x + bw / 2, y - 6, f"{value[i]:,.0f}", 12, INK, "middle"))
-    b.append(text(x + bw / 2, T + PH + 18, f"Day {i + 1}", 12, INK2, "middle"))
-b.append(text(20, H - 30, "Days are 24-hour spans counted from the window start (2026-12-03 17:36:15 UTC), "
-                          "by block number at 0.2 s per block.", 11, INK2))
-b.append(text(20, H - 14, "The address is not named here; an observer can read its catalog listing.", 11, INK2))
+    b.append(text(x + bw / 2, y - 8, f"{value[i]:,.0f}", 19, INK, "middle"))
+    b.append(text(x + bw / 2, T + PH + 24, f"Day {i + 1}", 17, INK2, "middle"))
+b.append(text(20, H - 40, "USDC received per 24 hours from 2026-12-03 17:36 UTC.", 16, INK2))
+b.append(text(20, H - 18, "Only the transfers in this dataset. Read from public data.", 16, INK2))
 (out / "fig2_seller_a_daily.svg").write_text(svg(W, H, b, t2))
 print("fig1 rows:", rows)
 print("fig2 days:", list(zip(cnt, [round(v, 2) for v in value])))

@@ -1,29 +1,51 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Table 1</title>
-<!-- Sized for a phone: 600 px wide, so 20 px text stays readable at a 360 px display width. -->
+<!-- 1600 px wide, same series identity as the SVG figures. Bar widths are the exact percentages of the track. -->
 <style>
-  body { margin: 0; background: #fff; color: #191919; font: 20px/1.35 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-  .wrap { width: 560px; padding: 20px; }
-  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
-  p { margin: 0; color: #666; font-size: 16px; }
-  table { border-collapse: collapse; width: 100%; margin: 18px 0 14px; }
-  th, td { padding: 12px 6px; text-align: right; border-bottom: 1px solid #e6e6e6; vertical-align: bottom; }
-  th { font-size: 16px; font-weight: 600; color: #666; line-height: 1.25; }
+  body { margin: 0; background: #F8FAFC; color: #0B1628; font: 44px/1.25 Arial, Helvetica, sans-serif; }
+  .wrap { width: 1456px; padding: 58px 72px 64px; }
+  .tag { font-size: 34px; font-weight: 700; color: #52647A; display: flex; align-items: center; gap: 28px; }
+  .tag i { width: 14px; height: 32px; background: #125BD6; margin-right: -10px; }
+  .tag b { color: #125BD6; }
+  h1 { font-size: 76px; line-height: 1.1; letter-spacing: -1.1px; margin: 44px 0 14px; }
+  .sup { font-size: 50px; color: #52647A; }
+  .kicker { font-size: 34px; font-weight: 700; color: #52647A; letter-spacing: 1.5px; margin: 64px 0 26px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 30px; }
+  .row span { font-size: 48px; }
+  .row b { font-size: 78px; font-variant-numeric: tabular-nums; }
+  .track { height: 64px; background: #DCE5EF; margin-top: 10px; }
+  .track div { height: 64px; }
+  .note { font-size: 46px; margin-top: 44px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 60px; }
+  th, td { padding: 22px 0 22px 20px; text-align: right; border-bottom: 2px solid #D8E1EC; vertical-align: bottom; }
+  th { font-size: 38px; font-weight: 700; color: #52647A; line-height: 1.15; border-bottom: 3px solid #52647A; }
   th:first-child, td:first-child { text-align: left; padding-left: 0; }
-  td { font-variant-numeric: tabular-nums; }
-  td small { display: block; color: #666; font-size: 15px; }
-  td.key, th.key { font-weight: 700; background: #f3f8fe; padding-right: 8px; }
+  td { font-size: 48px; font-variant-numeric: tabular-nums; }
+  td:first-child { font-size: 44px; }
+  td small { display: block; color: #52647A; font-size: 36px; }
+  tr.cut td { border-bottom: 3px solid #52647A; }
+  .hit { color: #125BD6; font-weight: 700; }
+  .foot { border-top: 3px dashed #C9D6E6; margin-top: 56px; padding-top: 26px; font-size: 40px; color: #52647A; line-height: 1.35; }
 </style>
 <div class="wrap">
-  <h1>Address reuse stays high. The catalog match does not.</h1>
-  <p>Share of transfers in each group, 7 days on Base</p>
+  <div class="tag"><i></i><b>x402 / BASE</b><span>03</span><span>CATALOG COVERAGE</span></div>
+  <h1>Outside Coinbase, the rate falls to 2%</h1>
+  <div class="sup">Payer reuse stays above 99% in both groups.</div>
+
+  <div class="kicker">REUSED PAYER ADDRESS + LISTED RECIPIENT</div>
+  <div class="row"><span>All measured transfers</span><b>85.71%</b></div>
+  <div class="track"><div style="width:85.71%;background:#0B1628"></div></div>
+  <div class="row"><span>Facilitators other than Coinbase</span><b class="hit">2.03%</b></div>
+  <div class="track"><div style="width:2.03%;background:#125BD6"></div></div>
+  <div class="note">Coinbase submitted 90.43% of measured transfers.<br>The catalog is Coinbase's CDP Bazaar.</div>
+
   <table>
-    <tr><th>Group</th><th>Reused payer address</th><th>Listed recipient</th><th class="key">Both</th></tr>
-    <tr><td>All transfers<small>1,703,691</small></td><td>99.76%</td><td>85.89%</td><td class="key">85.71%</td></tr>
-    <tr><td>Without the 10 busiest payers<small>1,171,434</small></td><td>99.65%</td><td>79.47%</td><td class="key">79.22%</td></tr>
-    <tr><td>Without the 10 busiest recipients<small>294,208</small></td><td>98.67%</td><td>54.90%</td><td class="key">53.96%</td></tr>
-    <tr><td>Facilitators other than Coinbase<small>162,984</small></td><td>99.59%</td><td>2.06%</td><td class="key">2.03%</td></tr>
+    <tr><th>Group</th><th>Reused<br>payer</th><th>Listed<br>recipient</th><th>Both</th></tr>
+    <tr><td>All transfers<small>1,703,691</small></td><td>99.76%</td><td>85.89%</td><td>85.71%</td></tr>
+    <tr class="cut"><td>Other than Coinbase<small>162,984</small></td><td>99.59%</td><td class="hit">2.06%</td><td class="hit">2.03%</td></tr>
+    <tr><td>Without 10 busiest payers<small>1,171,434</small></td><td>99.65%</td><td>79.47%</td><td>79.22%</td></tr>
+    <tr><td>Without 10 busiest recipients<small>294,208</small></td><td>98.67%</td><td>54.90%</td><td>53.96%</td></tr>
   </table>
-  <p>Reused: the payer address appears at least twice in the group. Listed: the recipient address is in the CDP Bazaar catalog (crawled 2026-12-10). ERC-3009 USDC transfers sent by addresses in the x402scan facilitator registry. Addresses are not people.</p>
+  <div class="foot">Reused: at least two appearances within each group.<br>Listed: the recipient is in CDP Bazaar, crawled Dec 10, 2026.<br>Registered facilitators · ERC-3009 USDC · 7 days on Base</div>
 </div>

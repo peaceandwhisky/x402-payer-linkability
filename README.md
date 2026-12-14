@@ -30,8 +30,8 @@ people or businesses.
 - 40.51% of payer addresses appear once; they account for 0.24% of transfers.
 - 27.63% of payer addresses paid two or more payee addresses.
 - 85.89% of transfers but 19.15% of value go to a catalog-listed address; 32.42% of payee addresses are listed.
-- The endpoint is mostly not recoverable: for 4.79% of transfers exactly one catalog URL fits payee and amount,
-  and that is a candidate, not proof.
+- Matching by payee and amount rarely narrows a transfer to one endpoint: for 4.79% of transfers exactly one
+  catalog URL fits both, and that is a candidate, not proof of which call was made.
 
 Full output: [`data/results.json`](data/results.json). Figures: [`figures/`](figures/).
 
